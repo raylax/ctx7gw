@@ -2,7 +2,14 @@
 
 A self-hosted [Context7 MCP](https://context7.com/docs/resources/all-clients) gateway for Cloudflare Workers. Clients use one gateway token. The Worker distributes requests across your API keys and shares cooldowns through a Durable Object.
 
-## Quick start
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/raylax/ctx7gw)
+
+After deployment, open the Cloudflare dashboard and add two secrets to your Worker before connecting a client.
+
+- `GATEWAY_TOKEN` — a long, random token for client authentication
+- `CONTEXT7_API_KEYS` — one or more comma-separated Context7 API keys with the same permissions
+
+## Run locally
 
 Use Node.js 24.11+ and pnpm 10.
 
@@ -11,7 +18,7 @@ pnpm install
 cp .dev.vars.example .dev.vars
 ```
 
-Set both secrets in `.dev.vars`. Choose a long, random gateway token and supply one or more comma-separated Context7 keys with the same access permissions.
+Set both secrets in `.dev.vars`.
 
 ```dotenv
 GATEWAY_TOKEN=your-random-token
@@ -20,7 +27,7 @@ CONTEXT7_API_KEYS=key-a,key-b
 
 Run `pnpm dev` to test locally. Keep `.dev.vars` private.
 
-## Deploy
+## Deploy from the CLI
 
 ```sh
 pnpm exec cf login
