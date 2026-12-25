@@ -1,0 +1,4 @@
+# Use a long, random token for client authentication.
+GATEWAY_TOKEN=
+# Separate Context7 API keys with commas.
+CONTEXT7_API_KEYS=
